@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Stores user profile information and student data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user." },
+        "displayName": { "type": "string", "description": "The student's full name." },
+        "email": { "type": "string", "description": "The user's email address." },
+        "studentId": { "type": "string", "description": "The student's university ID." },
+        "role": { "type": "string", "enum": ["student", "admin"], "description": "User role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the account was created." }
+      },
+      "required": ["uid", "displayName", "email", "role"]
+    },
+    "practice_history": {
+      "title": "Practice History",
+      "description": "Records of student practice sessions (writing and exercises).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "topic": { "type": "string" },
+        "type": { "type": "string", "enum": ["writing", "exercise"] },
+        "content": { "type": "string" },
+        "score": { "type": "number" },
+        "exerciseId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "unitId", "topic", "type", "timestamp"]
+    },
+    "custom_exercises": {
+      "title": "Custom Exercise",
+      "description": "Exercises created by teachers.",
+      "type": "object",
+      "properties": {
+        "unitId": { "type": "string" },
+        "category": { "type": "string" },
+        "type": { "type": "string", "enum": ["multiple-choice", "short-answer"] },
+        "question": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "correctAnswer": { "type": "string" },
+        "explanation": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["unitId", "category", "type", "question", "correctAnswer", "createdAt"]
+    },
+    "speaking_sessions": {
+      "title": "Speaking Session",
+      "description": "Records of student speaking practice sessions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "topic": { "type": "string" },
+        "transcript": { "type": "string" },
+        "feedback": { "type": "object" },
+        "duration": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "level", "topic", "transcript", "feedback", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "Collection of user profile documents."
+    },
+    "/practice_history/{historyId}": {
+      "schema": "practice_history",
+      "description": "Global collection of all practice history."
+    },
+    "/custom_exercises/{exerciseId}": {
+      "schema": "custom_exercises",
+      "description": "Global collection of custom teacher-created exercises."
+    },
+    "/speaking_sessions/{sessionId}": {
+      "schema": "speaking_sessions",
+      "description": "Global collection of all speaking sessions."
+    }
+  }
+}

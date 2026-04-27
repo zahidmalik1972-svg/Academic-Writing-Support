@@ -1,0 +1,5 @@
+{
+  "name": "English Writing Assistant",
+  "description": "An AI-powered assistant for English teachers to analyze student writing booklets, identify mistakes, and provide simple explanations for elementary-level students.",
+  "requestFramePermissions": ["microphone"]
+}
